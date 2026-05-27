@@ -13,8 +13,6 @@ import java.time.LocalDateTime;
 @Data
 @Getter
 @Setter
-@AllArgsConstructor
-@NoArgsConstructor
 @Entity
 public class Product {
     @CreationTimestamp
@@ -33,4 +31,13 @@ public class Product {
     private Double price;
 
     private Integer stockQuantity;
+
+    public Product(String name, String category, Double price, Integer stockQuantity) {
+        this.name = name;
+        this.category = category;
+        this.price = price;
+        this.stockQuantity = stockQuantity;
+    }
+
+    public Product() {}
 }
