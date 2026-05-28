@@ -1,0 +1,26 @@
+name: product-system
+
+services:
+  app:
+    image: product-app
+    container_name: product-app
+    expose:
+      - '8080'
+    ports:
+      - '8080:8080'
+    environment:
+      - DB_USER=postgres
+      - DB_PASSWORD=postgres
+      - DB_URL=jdbc:postgresql://db:5432/postgres
+    depends_on:
+      - db
+
+  db:
+    image: 'postgres'
+    container_name: product-db
+    expose:
+      - '5432'
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+
