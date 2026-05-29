@@ -1,8 +1,8 @@
-name: product-system
+name: product-application-test
 
 services:
   app:
-    image: product-app
+    image: product-a-app-test
     container_name: product-app
     expose:
       - '8080'

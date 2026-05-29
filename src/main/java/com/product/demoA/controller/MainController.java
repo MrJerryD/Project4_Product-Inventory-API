@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -20,7 +21,7 @@ public class MainController {
 
     @GetMapping("/api/products")
     public ResponseEntity<List<Product>> findAllProducts(@RequestParam(required = false) String category) {
-        if(category != null){
+        if (category != null) {
             return ResponseEntity.noContent().build();
         }
         return ResponseEntity.ok(productService.findAllProducts());
@@ -29,7 +30,7 @@ public class MainController {
     @GetMapping("/api/products/{id}")
     public ResponseEntity<Product> showProductById(@PathVariable Long id) {
         Optional<Product> product = productService.findProductById(id);
-        if(product.isEmpty()){
+        if (product.isEmpty()) {
             return ResponseEntity.notFound().build();
         }
         return ResponseEntity.ok(product.get());
@@ -37,15 +38,18 @@ public class MainController {
 
     @PostMapping("/api/products")
     public ResponseEntity<Product> addProduct(@Valid @RequestBody Product product) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(productService.saveProduct(product));
+        // Сначала сохраняем в переменную
+        Product savedProduct = productService.saveProduct(product);
+        // Возвращаем ИМЕННО сохраненный объект, который база наполнила данными
+        return ResponseEntity.status(HttpStatus.CREATED).body(savedProduct);
     }
 
     @PutMapping("/api/products/{id}")
     public ResponseEntity<Product> updateProduct(@PathVariable Long id, @RequestBody Product product) {
-        if(productService.findProductById(id).isPresent()){
+        if (productService.findProductById(id).isPresent()) {
             product.setId(id);
             return ResponseEntity.ok(productService.updateProduct(product));
-        }else {
+        } else {
             return ResponseEntity.notFound().build();
         }
     }
