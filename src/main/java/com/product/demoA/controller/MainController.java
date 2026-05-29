@@ -1,57 +1,57 @@
 package com.product.demoA.controller;
 
 import com.product.demoA.entity.Product;
+import com.product.demoA.repositories.ProductRepository;
 import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 public class MainController {
 
-
+    @Autowired
+    private ProductRepository productRepository;
 
     @GetMapping("/api/products")
-    public String findAllProducts(@RequestParam(required = false) String category) {
-        List<Product> products = new ArrayList<>();
-        if(category != null) {
-            return "none product found";
+    public ResponseEntity<List<Product>> findAllProducts(@RequestParam(required = false) String category) {
+        if(category != null){
+            return ResponseEntity.noContent().build();
         }
-        return products.toString();
+        return ResponseEntity.ok(productRepository.findAll());
     }
 
     @GetMapping("/api/products/{id}")
-    public ResponseEntity<?> showProduct(@PathVariable Long id) {
-        if(id > 10) {
+    public ResponseEntity<Product> showProduct(@PathVariable Long id) {
+        Optional<Product> product = productRepository.findById(id);
+        if(product.isEmpty()){
             return ResponseEntity.notFound().build();
-            }
-        Product product = new Product();
-        product.setId(id);
-        return  ResponseEntity.ok(product);
+        }
+        return ResponseEntity.ok(product.get());
     }
 
     @PostMapping("/api/products")
-    public ResponseEntity<?> addProduct(@Valid @RequestBody Product product) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(product);
+    public ResponseEntity<Product> addProduct(@Valid @RequestBody Product product) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(productRepository.save(product));
     }
 
     @PutMapping("/api/products/{id}")
-    public ResponseEntity<?> updateProduct(@PathVariable Long id, @RequestBody Product product) {
-        if(id > 10) {
+    public ResponseEntity<Product> updateProduct(@PathVariable Long id, @RequestBody Product product) {
+        if(productRepository.findById(id).isPresent()){
+            product.setId(id);
+            return ResponseEntity.ok(productRepository.save(product));
+        }else {
             return ResponseEntity.notFound().build();
         }
-        product.setId(id);
-        product.setName(product.getName());
-        product.setCategory(product.getCategory());
-        product.setPrice(product.getPrice());
-        product.setStockQuantity(product.getStockQuantity());
-        return ResponseEntity.ok(product);
     }
 
     @DeleteMapping("/api/products/{id}")
-    public ResponseEntity<?> deleteProduct(@PathVariable Long id) {
+    public ResponseEntity<Product> deleteProduct(@PathVariable Long id) {
+        productRepository.deleteById(id);
         return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
 }
