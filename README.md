@@ -40,10 +40,11 @@ The application allows users to create, view, update and delete products. Produc
 
 ## ▶️ Prerequisites
 
-Before running the project, make sure you have:
+Before running the project, make sure you have :
 
-* Java 21
-* Docker
+* Java
+* Openjdk 27-ea-trixie
+* Docker latest
 
 ---
 
@@ -61,7 +62,7 @@ git clone https://github.com/MrJerryD/Project4_Product-Inventory-API.git
 ./mvnw clean package -DskipTests
 ```
 
-3. Start the application:
+3. Go to (cd docker) and start the application:
 
 ```bash
 docker compose up -d
@@ -73,7 +74,7 @@ docker compose up -d
 docker ps
 ```
 
-5. Test the API:
+5. Test the API (you can use Postman):
 
 ```text
 http://localhost:8080/api/products
