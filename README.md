@@ -58,7 +58,7 @@ git clone https://github.com/MrJerryD/Project4_Product-Inventory-API.git
 2. Build the project:
 
 ```bash
-./mvnw clean package
+./mvnw clean package -DskipTests
 ```
 
 3. Start the application:
