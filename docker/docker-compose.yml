@@ -2,6 +2,10 @@ name: product-application-test
 
 services:
   app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+
     image: product-a-app-test
     container_name: product-app
     expose:
