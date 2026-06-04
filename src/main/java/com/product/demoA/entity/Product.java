@@ -1,13 +1,12 @@
 package com.product.demoA.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.ManyToAny;
+
 import java.time.LocalDateTime;
 
 @Data
@@ -25,14 +24,15 @@ public class Product {
     @NotBlank(message = "must be name")
     private String name;
 
-    private String category;
+    @ManyToOne
+    private Category category;
 
     @Positive(message = "must be positive")
     private Double price;
 
     private Integer stockQuantity;
 
-    public Product(String name, String category, Double price, Integer stockQuantity) {
+    public Product(String name, Category category, Double price, Integer stockQuantity) {
         this.name = name;
         this.category = category;
         this.price = price;

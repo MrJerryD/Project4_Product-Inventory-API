@@ -8,4 +8,6 @@ import java.util.List;
 
 public interface ProductRepository extends JpaRepository<Product, Long> {
     Iterable<Product> findAllByOrderByIdAsc(); // чтобы не сбивался id при update/delete
+
+    List<Product> findByCategoryName(String name);
 }

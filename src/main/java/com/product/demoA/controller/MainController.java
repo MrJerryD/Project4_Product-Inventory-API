@@ -1,6 +1,8 @@
 package com.product.demoA.controller;
 
+import com.product.demoA.entity.Category;
 import com.product.demoA.entity.Product;
+import com.product.demoA.repositories.CategoryRepository;
 import com.product.demoA.repositories.ProductRepository;
 import com.product.demoA.service.ProductService;
 import jakarta.validation.Valid;
@@ -16,6 +18,11 @@ public class MainController {
 
     @Autowired
     private ProductService productService;
+
+    @Autowired
+    private ProductRepository productRepository;
+    @Autowired
+    private CategoryRepository categoryRepository;
 
     @GetMapping("/api/products")
     public ResponseEntity<List<Product>> findAllProducts(@RequestParam(required = false) String category) {
@@ -56,5 +63,15 @@ public class MainController {
     public ResponseEntity<Product> deleteProduct(@PathVariable Long id) {
         productService.deleteProductById(id);
         return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+    }
+
+    @GetMapping("/api/products/category")
+    public List<Product> getByCategory(@RequestParam String name) {
+        return productRepository.findByCategoryName(name);
+    }
+
+    @PostMapping("/api/categories")
+    public Category addCategory(@Valid @RequestBody Category category) {
+        return categoryRepository.save(category);
     }
 }
