@@ -26,10 +26,7 @@ public class MainController {
 
     @GetMapping("/api/products")
     public ResponseEntity<List<Product>> findAllProducts(@RequestParam(required = false) String category) {
-        if (category != null) {
-            return ResponseEntity.noContent().build();
-        }
-        return ResponseEntity.ok(productService.findAllProducts());
+        return ResponseEntity.ok().body(productService.findAllProducts(category));
     }
 
     @GetMapping("/api/products/{id}")
@@ -43,20 +40,13 @@ public class MainController {
 
     @PostMapping("/api/products")
     public ResponseEntity<Product> addProduct(@Valid @RequestBody Product product) {
-        // Сначала сохраняем в переменную
         Product savedProduct = productService.saveProduct(product);
-        // Возвращаем ИМЕННО сохраненный объект, который база наполнила данными
         return ResponseEntity.status(HttpStatus.CREATED).body(savedProduct);
     }
 
     @PutMapping("/api/products/{id}")
     public ResponseEntity<Product> updateProduct(@PathVariable Long id, @RequestBody Product product) {
-        if (productService.findProductById(id).isPresent()) {
-            product.setId(id);
-            return ResponseEntity.ok(productService.updateProduct(product));
-        } else {
-            return ResponseEntity.notFound().build();
-        }
+        return ResponseEntity.ok(productService.updateProduct(product, id));
     }
 
     @DeleteMapping("/api/products/{id}")
